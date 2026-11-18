@@ -1,0 +1,80 @@
+{
+    "id": "cmspro.codexproxy",
+    "name": "Codex 代理转发",
+    "description": "将本地 Codex(ChatGPT) 账号凭证包装为标准 OpenAI 兼容 API，支持多账号故障转移、OAuth 自动续期、Responses 协议转换、流式与非流式响应、代理 IP 池调度、本地服务 Go 透传通道（SSE 由 Go 承接不占 PHP 进程），供 Cline、Roo Code、Continue 等第三方客户端直接对接。",
+    "version": "1.1.1",
+    "icon": "fa fa-robot",
+    "author": "CmsPro",
+    "require": {
+        "php": ">=8.3",
+        "cmspro": ">=5.0.0"
+    },
+    "providers": [
+        "ServiceProvider"
+    ],
+    "hooks": "Hooks",
+    "install": "Install",
+    "menus": [
+        {
+            "title": "Codex 代理",
+            "icon": "fa fa-robot",
+            "code": "admin_cmspro_codexproxies",
+            "order": 94,
+            "children": [
+                {
+                    "title": "控制面板",
+                    "icon": "fa fa-dashboard",
+                    "path": "/admin/cmspro/codexproxy",
+                    "code": "admin_cmspro_codexproxy",
+                    "order": 1
+                },
+                {
+                    "title": "账号管理",
+                    "icon": "fa fa-user-circle",
+                    "path": "/admin/cmspro/codexproxy/accounts",
+                    "code": "admin_cmspro_codexproxy_accounts",
+                    "order": 2
+                },
+                {
+                    "title": "代理IP池",
+                    "icon": "fa fa-server",
+                    "path": "/admin/cmspro/codexproxy/proxy-ips",
+                    "code": "admin_cmspro_codexproxy_proxy_ips",
+                    "order": 3
+                },
+                {
+                    "title": "模型管理",
+                    "icon": "fa fa-cubes",
+                    "path": "/admin/cmspro/codexproxy/models",
+                    "code": "admin_cmspro_codexproxy_models",
+                    "order": 4
+                },
+                {
+                    "title": "配置管理",
+                    "icon": "fa fa-cog",
+                    "path": "/admin/cmspro/codexproxy/setting",
+                    "code": "admin_cmspro_codexproxy_setting",
+                    "order": 5
+                },
+                {
+                    "title": "调用日志",
+                    "icon": "fa fa-list-alt",
+                    "path": "/admin/cmspro/codexproxy/logs",
+                    "code": "admin_cmspro_codexproxy_logs",
+                    "order": 6
+                }
+            ]
+        }
+    ],
+    "permissions": [
+        {
+            "code": "cmspro.codexproxy.manage",
+            "name": "Codex 代理管理"
+        },
+        {
+            "code": "cmspro.codexproxy.setting",
+            "name": "Codex 代理配置"
+        }
+    ],
+    "runtime_files": []
+}
